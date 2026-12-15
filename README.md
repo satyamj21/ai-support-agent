@@ -1,4 +1,4 @@
-# ShopEase AI Support Agent
+# AI Support Agent
 
 An AI-powered customer-support backend built with **FastAPI, LangGraph, RAG, and PostgreSQL**. It classifies incoming support messages, answers FAQ questions using a retrieval-augmented generation (RAG) pipeline, and routes order-related problems through a human-approval step before creating a support ticket.
 
