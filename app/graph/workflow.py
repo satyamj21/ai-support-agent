@@ -5,7 +5,6 @@ from .nodes import (
     classify_message,
     route_support,
     faq_handler,
-    order_issue_handler,
     other_handler,
     prepare_ticket,
     human_approval,
@@ -16,7 +15,6 @@ from .nodes import (
 builder = StateGraph(SupportState)
 builder.add_node("classify_message", classify_message)
 builder.add_node("faq_handler", faq_handler)
-builder.add_node("order_issue_handler", order_issue_handler)
 builder.add_node("other_handler", other_handler)
 builder.add_node("prepare_ticket", prepare_ticket)
 builder.add_node("human_approval", human_approval)
@@ -42,6 +40,5 @@ builder.add_conditional_edges(
 )
 
 builder.add_edge("faq_handler", END)
-builder.add_edge("order_issue_handler", END)
 builder.add_edge("other_handler", END)
-
+builder.add_edge("create_ticket_node", END)

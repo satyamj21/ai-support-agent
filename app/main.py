@@ -5,7 +5,8 @@ from contextlib import asynccontextmanager
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, StringConstraints
+from typing import Annotated
 
 from langgraph.checkpoint.postgres import PostgresSaver
 from app.graph.workflow import builder
@@ -37,18 +38,16 @@ app = FastAPI(
 
 
 class ChatRequest(BaseModel):
-    message: str = Field(min_length=1, max_length=2000)
+    message: Annotated[
+        str,
+        StringConstraints(
+            strip_whitespace=True,
+            min_length=1,
+            max_length=2000
+        )
+    ]
+
     thread_id: str | None = None
-
-    @field_validator("message")
-    @classmethod
-    def validate_message(cls, value):
-        value = value.strip()
-
-        if not value:
-            raise ValueError("Message cannot be empty")
-
-        return value
 
 
 class ApprovalRequest(BaseModel):

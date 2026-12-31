@@ -41,7 +41,7 @@ def classify_message(state: SupportState):
 
 def route_support(
     state: SupportState,
-) -> Literal["faq_handler", "order_issue_handler", "other_handler"]:
+) -> Literal["faq_handler", "prepare_ticket", "other_handler"]:
 
     category = state.get("category")
 
@@ -85,20 +85,6 @@ def faq_handler(state: SupportState):
     response = llm.invoke(prompt)
 
     return {"response": response.content}
-
-
-def order_issue_handler(state: SupportState):
-    ticket = create_support_ticket.invoke(
-        {"message": state["message"], "category": "order_issue"}
-    )
-
-    return {
-        "ticket_id": ticket["ticket_id"],
-        "response": (
-            f"Your support ticket has been created successfully! "
-            f"Your ticket ID is {ticket['ticket_id']}."
-        ),
-    }
 
 
 def other_handler(state: SupportState):
